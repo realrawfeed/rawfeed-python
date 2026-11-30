@@ -132,13 +132,30 @@ connection resets the count.
 
 The server sends a comment every 15 seconds, so a stream with no new
 articles stays open; `read_timeout` (default 60 seconds) is how long
-`stream()` waits for anything before reconnecting. Each open stream uses one
-of your plan's stream slots until you stop iterating.
+`stream()` waits for anything before reconnecting. With the default
+`max_retries=2`, a stream gives up after three failed connection attempts in
+a row (a few seconds); for a long-running consumer that should ride out a
+server restart, pass a larger value, e.g. `stream(max_retries=20)`.
+
+Each open stream uses one of your plan's stream slots until it's closed:
+leaving a `for` loop over `stream()` closes it.
 
 ## Async
 
 `AsyncClient` has the same methods; `iter_news`, `iter_filings` and `stream`
-are async iterators, and `on_gap` may be a coroutine function.
+are async iterators, and `on_gap` may be a coroutine function. Leaving an
+`async for` loop early doesn't close an async generator straight away, so
+close the stream yourself to free its slot:
+
+```python
+stream = client.stream(sources=["sec-insider"])
+try:
+    async for event_id, article in stream:
+        if article.author == "HANDLER RICHARD B":
+            break
+finally:
+    await stream.aclose()
+```
 
 ```python
 import asyncio

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
-from typing import Any, Dict, Generic, List, Mapping, Optional, TypeVar
+from typing import Any, Dict, Generic, Iterator, List, Mapping, Optional, TypeVar
 
 __all__ = ["ArticleSource", "Article", "PageMeta", "Page", "Source", "parse_datetime"]
 
@@ -104,7 +104,7 @@ class Page(Generic[T]):
     data: List[T]
     meta: PageMeta
 
-    def __iter__(self):  # type: ignore[no-untyped-def]
+    def __iter__(self) -> Iterator[T]:
         return iter(self.data)
 
     def __len__(self) -> int:
