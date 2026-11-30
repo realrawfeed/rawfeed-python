@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rawfeed"
+dynamic = ["version"]
+description = "Python client for the Rawfeed API: market news and SEC EDGAR filings."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rawfeed", email = "contact@rawfeed.io" }]
+requires-python = ">=3.9"
+dependencies = ["httpx>=0.28,<0.29"]
+keywords = ["sec", "edgar", "filings", "market news", "finance", "api", "sse", "webhooks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Investment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest==9.2.0; python_version >= '3.10'",
+    "pytest==8.4.2; python_version < '3.10'",
+]
+
+[project.urls]
+Homepage = "https://rawfeed.io"
+Documentation = "https://rawfeed.dev/"
+
+[tool.hatch.version]
+path = "src/rawfeed/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rawfeed"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["integration: talks to a real server; needs RAWFEED_API_KEY and RAWFEED_BASE_URL"]
