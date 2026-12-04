@@ -11,7 +11,7 @@ webhook verification.
 - Server-sent event streams that reconnect and resume
 - Webhook signature verification (Standard Webhooks)
 
-Python 3.9 or later.
+Python 3.10 or later.
 
 ## Install
 
