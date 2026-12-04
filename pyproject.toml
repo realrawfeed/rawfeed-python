@@ -39,6 +39,9 @@ test = [
 [project.urls]
 Homepage = "https://rawfeed.io"
 Documentation = "https://rawfeed.dev/"
+Repository = "https://github.com/realrawfeed/rawfeed-python"
+Issues = "https://github.com/realrawfeed/rawfeed-python/issues"
+Changelog = "https://github.com/realrawfeed/rawfeed-python/blob/main/CHANGELOG.md"
 
 [tool.hatch.version]
 path = "src/rawfeed/_version.py"
